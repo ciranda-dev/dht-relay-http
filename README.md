@@ -2,10 +2,10 @@
 
 Relaying the Hyperswarm DHT over plain HTTP, for hosts that have nothing else.
 
-A transport for [`@hyperswarm/dht-relay`](https://github.com/holepunchto/hyperswarm-dht-relay), next to its TCP and WebSocket ones. The relayed side sends frames with `POST` and receives them with a long-polling `GET`, through the HTTP client it is given, so it runs where an app gets no sockets at all, such as an Apple Watch, where only `URLSession` is allowed.
+A transport for [`@ciranda/dht-relay`](https://github.com/ciranda-dev/hyperswarm-dht-relay), next to its TCP and WebSocket ones. The relayed side sends frames with `POST` and receives them with a long-polling `GET`, through the HTTP client it is given, so it runs where an app gets no sockets at all, such as an Apple Watch, where only `URLSession` is allowed.
 
 > [!NOTE]
-> `@hyperswarm/dht-relay` was archived by Holepunch on 2026-10-15 and is marked experimental. This module works with its last release, 0.4.3, and will follow whatever replaces it.
+> Holepunch archived `@hyperswarm/dht-relay` on 2026-10-15, marked experimental. This module builds on `@ciranda/dht-relay`, Ciranda's maintained fork of it, which speaks the same protocol.
 
 ```
 npm i @ciranda/dht-relay-http
@@ -18,7 +18,7 @@ On the relaying side:
 ```js
 const http = require('http')
 const DHT = require('hyperdht')
-const { relay } = require('@hyperswarm/dht-relay')
+const { relay } = require('@ciranda/dht-relay')
 const Server = require('@ciranda/dht-relay-http/server')
 
 const dht = new DHT()
@@ -30,15 +30,15 @@ http.createServer((req, res) => server.handle(req, res)).listen(8080)
 On the relayed side:
 
 ```js
-const DHT = require('@hyperswarm/dht-relay')
+const DHT = require('@ciranda/dht-relay')
 const Stream = require('@ciranda/dht-relay-http')
 
 const dht = new DHT(new Stream('https://relay.example.com', { fetch }), { custodial: false })
 ```
 
-Always pass `custodial: false`. The default of `@hyperswarm/dht-relay` sends the secret key of the client to the relay, which can then decrypt and sign everything as the client. With `custodial: false` the key stays on the client, Noise runs end to end, and the relay forwards ciphertext. It still sees the public keys, the topics and the address of the client.
+Always pass `custodial: false`. The default of the relay sends the secret key of the client to the relay, which can then decrypt and sign everything as the client. With `custodial: false` the key stays on the client, Noise runs end to end, and the relay forwards ciphertext. It still sees the public keys, the topics and the address of the client.
 
-The relayed side can connect to peers, not accept connections: `@hyperswarm/dht-relay` does not yet complete incoming connections without custody. Its 0.4.3 also passes the keep-alives of the remote peer to a client without custody as empty messages.
+The relayed side can connect to peers, not accept connections: the relay does not yet complete incoming connections without custody.
 
 ### With URLSession
 

@@ -2,7 +2,7 @@
 
 const http = require('http')
 const DHT = require('hyperdht')
-const { relay } = require('@hyperswarm/dht-relay')
+const { relay } = require('@ciranda/dht-relay')
 const goodbye = require('graceful-goodbye')
 const Server = require('./server')
 
