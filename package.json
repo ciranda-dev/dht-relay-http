@@ -1,6 +1,6 @@
 {
   "name": "@ciranda/dht-relay-http",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Relaying the Hyperswarm DHT over plain HTTP, for hosts that have nothing else",
   "exports": {
     "./package": "./package.json",
